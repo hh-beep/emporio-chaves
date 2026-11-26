@@ -44,3 +44,7 @@ Thumbs.db
 
 # Retirando o enviroments do github
 ./src/enviroments/*
+
+# Deploy local (nao versionar segredos/evidencias geradas)
+.env
+evidencias/
