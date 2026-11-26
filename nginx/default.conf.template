@@ -1,0 +1,43 @@
+server {
+    listen 80;
+    server_name _;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Angular usa hash location (#/...), mas o fallback cobre também
+    # acesso direto a rotas caso o roteamento seja trocado depois.
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # ------------------------------------------------------------------
+    # PROXY DA API
+    #
+    # API_UPSTREAM_URI define como o prefixo /api/ é repassado ao backend:
+    #
+    #   "/"  -> /api/login chega ao Spring como /login
+    #           (estado ATUAL do backend, sem server.servlet.context-path)
+    #
+    #   ""   -> /api/login chega ao Spring como /api/login
+    #           (usar quando o Amigo 2 ativar server.servlet.context-path=/api)
+    #
+    # BACKEND_SCHEME define http ou https (ALB/API Gateway na AWS usam https).
+    # A variável é preenchida pelo template do Nginx no container.
+    # ------------------------------------------------------------------
+    location /api/ {
+        proxy_pass ${BACKEND_SCHEME}://${BACKEND_UPSTREAM}${API_UPSTREAM_URI};
+        proxy_http_version 1.1;
+        proxy_ssl_server_name on;
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        proxy_connect_timeout 5s;
+        proxy_send_timeout 60s;
+        proxy_read_timeout 60s;
+        client_max_body_size 10m;
+    }
+}

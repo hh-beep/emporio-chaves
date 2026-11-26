@@ -1,0 +1,30 @@
+name: emporio-frontend
+
+# Somente Angular + Nginx, apontando para um backend que já roda fora deste
+# compose (EC2/ALB na AWS, por exemplo). Use quando o back não for subir local.
+#
+# Uso:
+#   cp .env.aws.example .env.aws
+#   # edite .env.aws com o endereço real do backend
+#   docker compose --env-file .env.aws -f docker-compose.frontend.yml up --build -d
+#
+# Se o backend estiver na MESMA EC2 do Nginx, prefira o docker-compose.yml
+# integrado: os dois containers ficam na mesma rede e "backend:8080" resolve.
+
+services:
+  nginx:
+    build:
+      context: .
+      network: host
+    container_name: emporio-nginx-aws
+    ports:
+      - "${HTTP_PORT:-8081}:80"
+    # Se o backend estiver na MESMA EC2, mas fora deste compose (jar/systemd):
+    # descomente as 2 linhas abaixo e use BACKEND_UPSTREAM=host.docker.internal:8080
+    # extra_hosts:
+    #   - "host.docker.internal:host-gateway"
+    environment:
+      BACKEND_SCHEME: ${BACKEND_SCHEME:-http}
+      BACKEND_UPSTREAM: "${BACKEND_UPSTREAM:?Defina BACKEND_UPSTREAM (ex.: ip-10-0-1-20.ec2.internal:8080)}"
+      API_UPSTREAM_URI: ${API_UPSTREAM_URI:-/}
+    restart: unless-stopped

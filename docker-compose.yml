@@ -1,0 +1,81 @@
+name: emporio
+
+# Compose integrado (tasks do Amigo 1):
+#   nginx  -> serve o build do Angular e faz proxy de /api/ para o backend
+#   backend -> Spring Boot (build a partir de ../emporio-back)
+#   postgres -> banco usado pelo backend
+#
+# Uso: cp .env.example .env && docker compose up --build
+# Evidencias: ./scripts/verificar-integracao.sh
+
+services:
+  postgres:
+    image: postgres:18
+    container_name: emporio-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-pdvediel}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      PGDATA: /var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5555}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-pdvediel}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ../emporio-back
+      # Usa o DNS da rede do host durante o build (Maven Central).
+      # Evita "Temporary failure in name resolution" em redes com DNS IPv6.
+      network: host
+    container_name: emporio-backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-pdvediel}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-postgres}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-prod}
+      JWT_SECRET: ${JWT_SECRET:-dev-only-secret-troque-na-ec2-1234567890}
+      JWT_EXPIRATION: ${JWT_EXPIRATION:-86400000}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:8081}
+    # Porta local direta apenas para Insomnia/Postman e diagnostico.
+    # Em EC2, o acesso publico deve ser pelo Nginx.
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'cat < /dev/null > /dev/tcp/127.0.0.1/8080'"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 60s
+    restart: unless-stopped
+
+  nginx:
+    build:
+      context: .
+      # Mesmo motivo do backend: npm ci precisa resolver o registry no build.
+      network: host
+    container_name: emporio-nginx
+    ports:
+      - "${HTTP_PORT:-8081}:80"
+    environment:
+      BACKEND_SCHEME: ${BACKEND_SCHEME:-http}
+      BACKEND_UPSTREAM: ${BACKEND_UPSTREAM:-backend:8080}
+      # "/" = backend atual (rotas na raiz).
+      # ""  = backend com server.servlet.context-path=/api (Amigo 2).
+      API_UPSTREAM_URI: ${API_UPSTREAM_URI:-/}
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

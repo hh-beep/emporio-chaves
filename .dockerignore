@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+.angular
+.git
+.gitignore
+npm-debug.log
+README.md
+DEPLOY.md
+evidencias
