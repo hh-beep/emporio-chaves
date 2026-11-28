@@ -15,7 +15,8 @@ import {
 import {  provideAnimations  } from '@angular/platform-browser/animations';
 import {  providePrimeNG  } from "primeng/config";
 import {  MyCustomTheme  } from './primeng.theme';    //  ~ Custom tema
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { authInterceptor } from './interceptor/auth.interceptor';
 
 //  ~ Provider Http para conexão com o back-end
 
@@ -31,7 +32,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(  routes, withHashLocation()  ),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideAnimations(),
-    provideHttpClient(),
+    provideHttpClient(  withInterceptors([ authInterceptor ])  ),
     providePrimeNG({
       theme: {
         preset: MyCustomTheme,

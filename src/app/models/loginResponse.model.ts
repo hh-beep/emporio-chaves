@@ -2,5 +2,6 @@ export interface loginResponseModel {
   id: number,
   nome: string,
   login: string,
-  perfil: string
+  perfil: string,
+  token: string
 }
