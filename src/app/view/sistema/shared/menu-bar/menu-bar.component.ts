@@ -32,7 +32,8 @@ export class MenuBarComponent implements OnInit {
   linkPaths: MenuItem[] = [
     {  id: '0', label: 'Inicio', routerLink: '/sistema/inicio', icon: 'pi pi-bars'  },
     {  id: '1', label: 'Ver Itens', routerLink: '/sistema/itens', icon: 'pi pi-plus'  },
-    {  id :'2', label: 'Categorias', routerLink: '/sistema/categorias', icon: 'pi pi-folder'}
+    {  id :'2', label: 'Categorias', routerLink: '/sistema/categorias', icon: 'pi pi-folder'},
+    {  id: '3', label: 'Usuarios (admin)', routerLink: '/sistema/usuario/admin', icon: 'pi pi-users', visible: false }
   ]
 
   getUser?: string | null = localStorage.getItem('loginUser');
@@ -44,6 +45,11 @@ export class MenuBarComponent implements OnInit {
   ngOnInit(): void {
       if (  this.getUser != null  ) {
         this.userInfos = JSON.parse(  this.getUser  );
+        //  ~ Controle visual por role: apenas DONO ve o menu de administracao de usuarios.
+        const linkAdmin = this.linkPaths.find( l => l.id === '3' );
+        if ( linkAdmin ) {
+          linkAdmin.visible = this.userInfos?.perfil === 'DONO';
+        }
       }
   }
 

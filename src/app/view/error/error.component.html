@@ -7,9 +7,15 @@
   <h1 class="text-7xl font-tittle font-bold">
     Erro {{  errorCode  }}
   </h1>
-  <p class="text-3xl">
-  Página <span class="text-orange">não encontrada!</span> : /
-  </p>
+  @if (errorCode === 403) {
+    <p class="text-3xl">
+      Você <span class="text-orange">não tem permissão</span> para acessar esta página.
+    </p>
+  } @else {
+    <p class="text-3xl">
+      Página <span class="text-orange">não encontrada!</span> : /
+    </p>
+  }
 
 
 <main>
