@@ -112,12 +112,11 @@ export class LoginComponent implements OnInit  {
             setTimeout(  () => {  this.router.navigate(['/sistema/inicio'])  }, 800  );
           },
           error: err => {
-            console.error(err);
             this.credenciaisInvalidas = true;
             this.messageService.add({
               severity: 'error',
-              summary: 'Error',
-              detail: 'Erro ao fazer login: ' + err
+              summary: 'Erro',
+              detail: err?.error?.mensagem ?? 'Não foi possível fazer login'
             });
           }
         });
@@ -127,18 +126,17 @@ export class LoginComponent implements OnInit  {
         this.passwordError = !senha;
         this.messageService.add({
           severity: 'error',
-          summary: 'Error',
+          summary: 'Erro',
           detail: 'Credenciais Invalidas',
         });
       }
     }
     else {
-      alert("Error");
-        this.messageService.add({
-          severity: 'error',
-          summary: 'Error',
-          detail: 'Credenciais Invalidas',
-        });
+      this.messageService.add({
+        severity: 'error',
+        summary: 'Erro',
+        detail: 'Credenciais Invalidas',
+      });
     }
   }
 }

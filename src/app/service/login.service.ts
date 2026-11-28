@@ -42,7 +42,29 @@ export class LoginService {
     return raw ? JSON.parse(raw) : null;
   }
 
+  getToken(): string | null {
+    return this.usuarioLogado()?.token ?? null;
+  }
+
   estaLogado(): boolean {
-    return this.usuarioLogado() !== null;
+    const token = this.getToken();
+    if (!token) {
+      return false;
+    }
+
+    const payload = token.split('.')[1];
+    if (!payload) {
+      return false;
+    }
+
+    try {
+      const base64 = payload.replace(/-/g, '+').replace(/_/g, '/');
+      const preenchido = base64.padEnd(Math.ceil(base64.length / 4) * 4, '=');
+      const bytes = Uint8Array.from(atob(preenchido), caractere => caractere.charCodeAt(0));
+      const dados = JSON.parse(new TextDecoder().decode(bytes)) as { exp?: number };
+      return dados.exp !== undefined && dados.exp * 1000 > Date.now();
+    } catch {
+      return false;
+    }
   }
 }
