@@ -1,4 +1,6 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './guard/auth.guard';
+import { roleGuard } from './guard/role.guard';
 
 //  ~ Components
 import {  HomeComponent  } from './view/home/home.component';
@@ -70,6 +72,7 @@ export const routes: Routes = [
     //  ~ Se der erro, tem que usar o metodo de loadComponent dai
     //loadComponent: () => import(),
     component: SistemaComponent,
+    canActivate: [authGuard],
     children: [
       {
         path: '',
@@ -123,15 +126,21 @@ export const routes: Routes = [
       },
       {
         path: 'usuario/admin',
-        component: UsuarioAdminComponent
+        component: UsuarioAdminComponent,
+        canActivate: [roleGuard],
+        data: { roles: ['DONO'] }
       },
       {
         path: 'usuario/admin/adicionar',
-        component: UsuarioAdminAdicionarComponent
+        component: UsuarioAdminAdicionarComponent,
+        canActivate: [roleGuard],
+        data: { roles: ['DONO'] }
       },
       {
         path: 'usuario/admin/editar/:id',
-        component: UsuarioAdminEditarComponent
+        component: UsuarioAdminEditarComponent,
+        canActivate: [roleGuard],
+        data: { roles: ['DONO'] }
       },
 
 
