@@ -15,7 +15,9 @@ export class UserRepository {
   private http = inject(  HttpClient  );
 
 
-
+  buscarMinhaConta(): Observable<UserResponseModel> {
+    return this.http.get<UserResponseModel>(`${this.backendUrl}/me`);
+  }
 
   buscarPorId(  userId: number  ): Observable<UserResponseModel> {
     return this.http.get<UserResponseModel>(  `${  this.backendUrl  }/${  userId  }`  )
