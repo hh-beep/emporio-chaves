@@ -157,8 +157,10 @@ export class UsuarioComponent implements OnInit  {
   logout() {
 
     this.confirmationService.confirm({
-      message: 'Tem certeza que deseja excluir este item?',
-      header: 'Confirmação de Exclusão',
+      message: 'Tem certeza que deseja sair?',
+      header: 'Confirmação de Saída',
+      acceptLabel: 'Sair',
+      rejectLabel: 'Cancelar',
       icon: 'pi pi-exclamation-triangle',
       acceptIcon: "none",
       rejectIcon: "none",

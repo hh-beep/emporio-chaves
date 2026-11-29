@@ -3,13 +3,13 @@ import { authGuard } from './guard/auth.guard';
 import { roleGuard } from './guard/role.guard';
 
 //  ~ Components
-import {  HomeComponent  } from './view/home/home.component';
-import {  ErrorComponent  } from './view/error/error.component';
-import {  LoginComponent  } from './view/login/login.component';
-import {  ContatoComponent  } from './view/contato/contato.component';
-import {  SistemaComponent  } from './view/sistema/sistema.component';
-import {  InicioComponent  } from './view/sistema/inicio/inicio.component';
-import {  EditarItemComponent  } from './view/sistema/editar-item/editar-item.component';
+import { HomeComponent } from './view/home/home.component';
+import { ErrorComponent } from './view/error/error.component';
+import { LoginComponent } from './view/login/login.component';
+import { ContatoComponent } from './view/contato/contato.component';
+import { SistemaComponent } from './view/sistema/sistema.component';
+import { InicioComponent } from './view/sistema/inicio/inicio.component';
+import { EditarItemComponent } from './view/sistema/editar-item/editar-item.component';
 import { CatalogoComponent } from './view/catalogo/catalogo.component';
 import { ServicosComponent } from './view/servicos/servicos.component';
 import { UsuarioComponent } from './view/sistema/usuario/usuario.component';
@@ -157,12 +157,12 @@ export const routes: Routes = [
 
 
   { //  ~ Pagina de redirect de Erro
-    path: '**',
-    redirectTo: 'error/404'
-  },
-  {
     path: 'error/:errorCode',
     component: ErrorComponent
+  },
+  {
+    path: '**',
+    redirectTo: 'error/404'
   }
 ];
 
