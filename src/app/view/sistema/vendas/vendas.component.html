@@ -1,0 +1,38 @@
+<main class="min-h-[85vh] w-[100%] flex items-start justify-end">
+  <app-menu-bar />
+  <section class="w-[75%] right-0 h-auto flex flex-col items-center justify-around pr-12">
+    <section class="w-[100%] flex items-center justify-between">
+      <h1 class="text-white font-tittle font-bold text-3xl min-h-[7rem] flex items-center">Lista de Vendas</h1>
+      <button pButton icon="pi pi-plus" (click)="adicionarVenda()" [outlined]="true" severity="success" class="h-16 w-64" label="Nova Venda"></button>
+    </section>
+
+    <table class="w-[100%] text-white border-collapse">
+      <thead>
+        <tr class="text-orange">
+          <th class="p-2 text-left">ID</th>
+          <th class="p-2 text-left">Data</th>
+          <th class="p-2 text-left">Cliente</th>
+          <th class="p-2 text-left">Forma</th>
+          <th class="p-2 text-right">Total</th>
+          <th class="p-2 text-right">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (listaVendas$ | async; as vendas) {
+          @for (v of vendas; track v.id) {
+            <tr class="border-t border-gray-700">
+              <td class="p-2">{{ v.id }}</td>
+              <td class="p-2">{{ v.data | date:'dd/MM/yyyy HH:mm' }}</td>
+              <td class="p-2">{{ v.clienteNome || '—' }}</td>
+              <td class="p-2">{{ v.formaPagamento }}</td>
+              <td class="p-2 text-right">{{ v.valorTotal | currency:'BRL' }}</td>
+              <td class="p-2 text-right">
+                <button pButton icon="pi pi-eye" severity="info" [outlined]="true" (click)="verDetalhe(v.id)"></button>
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </section>
+</main>

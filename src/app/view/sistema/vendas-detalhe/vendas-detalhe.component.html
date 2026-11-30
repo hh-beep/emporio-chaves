@@ -1,0 +1,32 @@
+<main class="min-h-[85vh] w-[100%] flex items-start justify-end">
+  <app-menu-bar />
+  <section class="w-[75%] right-0 h-auto flex flex-col items-center pr-12">
+    @if (venda) {
+      <h1 class="text-white font-tittle font-bold text-3xl min-h-[7rem] flex items-center">Venda #{{ venda.id }}</h1>
+      <div class="w-[100%] text-white">
+        <p><strong>Data:</strong> {{ venda.data | date:'dd/MM/yyyy HH:mm' }}</p>
+        <p><strong>Cliente:</strong> {{ venda.clienteNome || '—' }}</p>
+        <p><strong>Forma:</strong> {{ venda.formaPagamento }}</p>
+        <p><strong>Usuário:</strong> {{ venda.usuarioNome }}</p>
+        <p><strong>Total:</strong> {{ venda.valorTotal | currency:'BRL' }}</p>
+        <p><strong>Recebido:</strong> {{ venda.valorRecebido | currency:'BRL' }}</p>
+      </div>
+      <table class="w-[100%] text-white border-collapse mt-4">
+        <thead><tr class="text-orange"><th class="p-2 text-left">Item</th><th class="p-2 text-right">Qtd</th><th class="p-2 text-right">Preço</th><th class="p-2 text-right">Subtotal</th></tr></thead>
+        <tbody>
+          @for (i of venda.itens; track i.itemId) {
+            <tr class="border-t border-gray-700">
+              <td class="p-2">{{ i.itemNome }}</td>
+              <td class="p-2 text-right">{{ i.quantidade }}</td>
+              <td class="p-2 text-right">{{ i.precoUnitario | currency:'BRL' }}</td>
+              <td class="p-2 text-right">{{ i.subtotal | currency:'BRL' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      <button pButton label="Voltar" (click)="voltar()" class="mt-4"></button>
+    } @else {
+      <p class="text-white">Carregando...</p>
+    }
+  </section>
+</main>

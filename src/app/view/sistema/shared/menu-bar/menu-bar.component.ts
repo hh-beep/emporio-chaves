@@ -33,7 +33,8 @@ export class MenuBarComponent implements OnInit {
     {  id: '0', label: 'Inicio', routerLink: '/sistema/inicio', icon: 'pi pi-bars'  },
     {  id: '1', label: 'Ver Itens', routerLink: '/sistema/itens', icon: 'pi pi-plus'  },
     {  id :'2', label: 'Categorias', routerLink: '/sistema/categorias', icon: 'pi pi-folder'},
-    {  id: '3', label: 'Usuarios (admin)', routerLink: '/sistema/usuario/admin', icon: 'pi pi-users', visible: false }
+    {  id: '3', label: 'Vendas', routerLink: '/sistema/vendas', icon: 'pi pi-shopping-cart'},
+    {  id: '4', label: 'Usuarios (admin)', routerLink: '/sistema/usuario/admin', icon: 'pi pi-users', visible: false }
   ]
 
   getUser?: string | null = localStorage.getItem('loginUser');

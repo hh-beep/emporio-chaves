@@ -1,0 +1,48 @@
+<main class="min-h-[85vh] w-[100%] flex items-start justify-end">
+  <app-menu-bar />
+  <section class="w-[75%] right-0 h-auto flex flex-col items-center pr-12">
+    <h1 class="text-white font-tittle font-bold text-3xl min-h-[7rem] flex items-center">Nova Venda</h1>
+
+    <form [formGroup]="form" (ngSubmit)="salvar()" class="w-[100%] flex flex-col gap-4">
+      <div class="flex gap-4">
+        <p-dropdown [options]="formasPagamento" formControlName="formaPagamento" optionLabel="label" optionValue="value" placeholder="Forma de pagamento" class="w-[30%]"></p-dropdown>
+        <p-dropdown [options]="clientes" formControlName="clienteId" optionLabel="nome" optionValue="id" placeholder="Cliente (opcional)" [showClear]="true" class="w-[40%]"></p-dropdown>
+        <p-inputNumber formControlName="valorRecebido" mode="currency" currency="BRL" placeholder="Valor recebido" class="w-[30%]"></p-inputNumber>
+      </div>
+
+      <section class="flex gap-4 items-end">
+        <p-dropdown [options]="itens" [(ngModel)]="itemSelecionado" [ngModelOptions]="{standalone:true}" optionLabel="nome" placeholder="Item" class="w-[40%]"></p-dropdown>
+        <p-inputNumber [(ngModel)]="quantidade" [ngModelOptions]="{standalone:true}" [min]="1" placeholder="Qtd" class="w-[15%]"></p-inputNumber>
+        <button pButton type="button" label="Adicionar" icon="pi pi-plus" (click)="adicionarItem()"></button>
+      </section>
+
+      <table class="w-[100%] text-white border-collapse mt-4">
+        <thead><tr class="text-orange"><th class="p-2 text-left">Item</th><th class="p-2 text-right">Qtd</th><th class="p-2 text-right">Preço</th><th class="p-2 text-right">Subtotal</th><th></th></tr></thead>
+        <tbody>
+          @for (i of itensSelecionados; track i.itemId) {
+            <tr class="border-t border-gray-700">
+              <td class="p-2">{{ nomeItem(i.itemId) }}</td>
+              <td class="p-2 text-right">{{ i.quantidade }}</td>
+              <td class="p-2 text-right">{{ precoItem(i.itemId) | currency:'BRL' }}</td>
+              <td class="p-2 text-right">{{ (precoItem(i.itemId)*i.quantidade) | currency:'BRL' }}</td>
+              <td class="p-2 text-right"><button pButton icon="pi pi-trash" severity="danger" [outlined]="true" (click)="removerItem(i.itemId)"></button></td>
+            </tr>
+          }
+        </tbody>
+        <tfoot>
+          <tr class="border-t border-gray-700 font-bold">
+            <td colspan="3" class="p-2 text-right">Total</td>
+            <td class="p-2 text-right">{{ total() | currency:'BRL' }}</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <div class="flex gap-4 justify-end mt-4">
+        <button pButton type="button" label="Cancelar" severity="secondary" (click)="cancelar()"></button>
+        <button pButton type="submit" label="Registrar Venda" severity="success"></button>
+      </div>
+    </form>
+    <p-toast></p-toast>
+  </section>
+</main>

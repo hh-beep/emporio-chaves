@@ -4,6 +4,9 @@ import { roleGuard } from './guard/role.guard';
 
 //  ~ Components
 import { HomeComponent } from './view/home/home.component';
+import { VendasComponent } from './view/sistema/vendas/vendas.component';
+import { VendasAdicionarComponent } from './view/sistema/vendas-adicionar/vendas-adicionar.component';
+import { VendasDetalheComponent } from './view/sistema/vendas-detalhe/vendas-detalhe.component';
 import { ErrorComponent } from './view/error/error.component';
 import { LoginComponent } from './view/login/login.component';
 import { ContatoComponent } from './view/contato/contato.component';
@@ -99,6 +102,22 @@ export const routes: Routes = [
       {
         path: 'itens/editar/:id',
         component: EditarItemComponent
+      },
+
+
+
+      //  ~ Vendas
+      {
+        path: 'vendas',
+        component: VendasComponent
+      },
+      {
+        path: 'vendas/adicionar',
+        component: VendasAdicionarComponent
+      },
+      {
+        path: 'vendas/:id',
+        component: VendasDetalheComponent
       },
 
 
